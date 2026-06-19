@@ -93,3 +93,4 @@ The exact choice depends on what's currently running — confirm with `ss -tlnp`
 - **Branding:** make the real name **"Hardik Baravaliya"** prominent (About, bylines, `<title>`)
   so the `nos09` handle maps to you in search; keep consistent with LinkedIn/resume.
 - **SMTP:** newsletters need Mailgun (or similar) — see commented block in `docker-compose.yml`.
+# nos09_portfolio
