@@ -1,0 +1,50 @@
+# LOCAL DEVELOPMENT stack for the nos09 Ghost blog.
+# Mirrors production (Ghost + MySQL 8) but WITHOUT Caddy/Cloudflare, and exposes Ghost
+# directly on http://localhost:2368. Dev-only credentials are inline (not secret).
+#
+# Start:   docker compose -f docker-compose.local.yml up -d   (start Docker Desktop/OrbStack first)
+# Admin:   http://localhost:2368/ghost
+# Stop:    docker compose -f docker-compose.local.yml down
+# Reset:   docker compose -f docker-compose.local.yml down -v   (wipes local data)
+
+services:
+  ghost:
+    image: ghost:6-alpine
+    restart: unless-stopped
+    ports:
+      - "2368:2368"
+    environment:
+      url: http://localhost:2368
+      NODE_ENV: development
+      database__client: mysql
+      database__connection__host: db
+      database__connection__user: ghost
+      database__connection__password: devpassword
+      database__connection__database: ghostdb
+    volumes:
+      - ghost_content_local:/var/lib/ghost/content
+      # Live theme editing: 'prose' theme source is version-controlled in ./themes/prose
+      - ./themes/prose:/var/lib/ghost/content/themes/prose
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: devroot
+      MYSQL_DATABASE: ghostdb
+      MYSQL_USER: ghost
+      MYSQL_PASSWORD: devpassword
+    volumes:
+      - db_data_local:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pdevroot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ghost_content_local:
+  db_data_local:

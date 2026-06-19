@@ -1,0 +1,65 @@
+# Ghost + MySQL + Caddy stack for nos09.com
+# Secrets come from .env (see .env.example). Bring up with:  docker compose up -d --build
+
+services:
+  ghost:
+    image: ghost:6-alpine
+    restart: always
+    environment:
+      url: https://nos09.com
+      database__client: mysql
+      database__connection__host: db
+      database__connection__user: ghost
+      database__connection__password: ${DB_PASSWORD}
+      database__connection__database: ghostdb
+      NODE_ENV: production
+      # --- SMTP (optional, fill in once you set up Mailgun/etc.) ---
+      # mail__transport: SMTP
+      # mail__options__service: Mailgun
+      # mail__options__auth__user: ${SMTP_USER}
+      # mail__options__auth__pass: ${SMTP_PASS}
+      # mail__from: hardik@nos09.com
+    volumes:
+      - ghost_content:/var/lib/ghost/content
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ghostdb
+      MYSQL_USER: ghost
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  caddy:
+    build:
+      context: .
+      dockerfile: Dockerfile.caddy
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - ghost
+
+volumes:
+  ghost_content:
+  db_data:
+  caddy_data:
+  caddy_config:

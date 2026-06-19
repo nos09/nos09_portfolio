@@ -1,0 +1,31 @@
+{{!< default}}
+<main class="site-main">
+{{#post}}
+  <article class="post-full page {{post_class}}">
+    {{#if @page.show_title_and_feature_image}}
+      {{#foreach authors}}
+        <div class="about-header">
+          {{#if profile_image}}
+            <img class="about-avatar" src="{{img_url profile_image size="s"}}" alt="{{name}}">
+          {{else}}
+            <div class="about-avatar-placeholder">◈</div>
+          {{/if}}
+          <div class="about-title-block">
+            <div class="about-name">{{name}}</div>
+            {{#if bio}}<div class="about-role">{{bio}}</div>{{/if}}
+          </div>
+        </div>
+      {{/foreach}}
+      <header class="post-full-header">
+        {{#if title}}<h1 class="post-full-title">{{title}}</h1>{{/if}}
+      </header>
+      {{#if feature_image}}
+        <figure class="post-full-image">
+          <img src="{{img_url feature_image size="l"}}" alt="{{title}}" loading="lazy" decoding="async">
+        </figure>
+      {{/if}}
+    {{/if}}
+    {{> "content"}}
+  </article>
+{{/post}}
+</main>

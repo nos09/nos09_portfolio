@@ -1,0 +1,63 @@
+{{!< default}}
+
+<section class="site-hero">
+  <img class="hero-avatar" src="{{asset "img/avatar.jpg"}}" alt="Hardik Baravaliya">
+  <div class="hero-content">
+    <h1 class="hero-name">Hardik Baravaliya</h1>
+    <p class="hero-role">Cloud Reliability Engineer · Flipkart</p>
+    <p class="hero-status">
+      <span class="status-dot"></span>
+      <span>Systems Operational</span>
+    </p>
+    <p class="hero-bio">Nine years in infrastructure — bare-metal, KVM, IPMI, Python automation. On the side: rule-based trading systems, broker integrations (Fyers, Kotak, MT5), and the occasional odd setup like MT5 in a Windows container on a Linux VPS. Writing what I wish existed when I was figuring this out.</p>
+  </div>
+</section>
+
+<div class="section-container">
+  <header class="feed-header">
+    <h2 class="section-title">Writing</h2>
+    <nav class="tag-emoji-nav" aria-label="Tag navigation">
+      <a class="tag-emoji-link" href="/tag/sre/" aria-label="SRE" data-tooltip="Cloud Reliability Engineering">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+      </a>
+      <a class="tag-emoji-link" href="/tag/infrastructure/" aria-label="Infrastructure" data-tooltip="Infrastructure &amp; bare-metal">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+      </a>
+      <a class="tag-emoji-link" href="/tag/automation/" aria-label="Automation" data-tooltip="Automation &amp; tooling">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+      </a>
+      <a class="tag-emoji-link" href="/tag/linux/" aria-label="Linux" data-tooltip="Linux &amp; systems">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+      </a>
+      <a class="tag-emoji-link" href="/tag/python/" aria-label="Python" data-tooltip="Python &amp; notebooks">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <div class="gh-feed">
+    {{#foreach posts}}
+      <article class="feed post {{post_class}}">
+        {{> "post-card"}}
+      </article>
+    {{else}}
+      <p style="color:var(--color-text-faint);padding:2.5rem 0 1rem;font-size:.9rem;">Writing in progress — first post coming soon.</p>
+    {{/foreach}}
+  </div>
+
+  <div id="hover-preview" class="hover-preview" aria-hidden="true"></div>
+</div>
+
+{{#if pagination.prev}}
+  <nav class="pagination">
+    <a href="{{page_url pagination.prev}}">&larr; Newer</a>
+    <span>Page {{pagination.page}} of {{pagination.pages}}</span>
+    {{#if pagination.next}}<a href="{{page_url pagination.next}}">Older &rarr;</a>{{else}}<span></span>{{/if}}
+  </nav>
+{{else if pagination.next}}
+  <nav class="pagination">
+    <span></span>
+    <span>Page {{pagination.page}} of {{pagination.pages}}</span>
+    <a href="{{page_url pagination.next}}">Older &rarr;</a>
+  </nav>
+{{/if}}

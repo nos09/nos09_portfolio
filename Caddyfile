@@ -1,0 +1,23 @@
+# Caddy config for nos09.com
+# TLS via DNS-01 (Cloudflare) so it works behind Cloudflare's proxy.
+# The CLOUDFLARE_API_TOKEN env var is injected by docker-compose from .env.
+
+# Reusable TLS snippet (DNS-01 challenge through Cloudflare)
+(cf_tls) {
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+	}
+}
+
+# Apex — serves the Ghost site
+nos09.com {
+	import cf_tls
+	encode gzip
+	reverse_proxy ghost:2368
+}
+
+# www — permanent redirect to the apex (clean canonical URL for SEO)
+www.nos09.com {
+	import cf_tls
+	redir https://nos09.com{uri} permanent
+}
